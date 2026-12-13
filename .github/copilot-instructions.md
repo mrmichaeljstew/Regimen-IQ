@@ -1,7 +1,7 @@
 # RegimenIQ - Copilot Instructions
 
 ## Project Overview
-Next.js 15 starter app with Appwrite backend integration. Single-page application demonstrating Appwrite connection testing via client ping functionality with real-time logging UI.
+Regimen-IQ is a Next.js application for patients and caregivers. Preserve existing medical disclaimers and clinician consultation guidance. See [CLAUDE.md](../CLAUDE.md) for project conventions.
 
 ## Architecture
 
@@ -13,7 +13,7 @@ Next.js 15 starter app with Appwrite backend integration. Single-page applicatio
 
 ### Key Files
 - [src/lib/appwrite.js](../src/lib/appwrite.js): Centralized Appwrite client configuration (Client, Account, Databases exports)
-- [src/app/page.js](../src/app/page.js): Main demo page with connection testing and log viewer
+- [src/app/page.js](../src/app/page.js): Checks the current user and routes to /dashboard or /login. DemoPage is legacy reference code
 - [src/app/layout.js](../src/app/layout.js): Root layout with Google Fonts (Inter, Poppins, Fira Code)
 
 ## Development Workflow
@@ -28,14 +28,13 @@ npm run lint            # Run ESLint
 ```
 
 ### Environment Configuration
-Create `.env.local` from `.env.example`. Environment variables must use `NEXT_PUBLIC_` prefix to be accessible client-side.
+Follow the environment guidance in [CLAUDE.md](../CLAUDE.md). Keep credentials and private keys out of client code and public environment variables.
 
 ## Code Conventions
 
 ### Component Patterns
 - **Client Components**: Use `"use client"` directive for all interactive components (required for hooks)
-- **State Management**: React hooks (useState, useEffect, useCallback) - see [page.js](../src/app/page.js#L14-L16) for typical pattern
-- **Dynamic Heights**: Ref-based height calculation with resize listeners for responsive UI elements ([page.js](../src/app/page.js#L18-L40))
+- Follow the active route and adjacent components for state and layout patterns.
 
 ### Styling Approach
 - **Tailwind Classes**: Use arbitrary values `w-[40em]`, `text-[#56565C]` for precise design matching
@@ -55,14 +54,14 @@ try {
 ```
 
 ### Logging Pattern
-Maintain consistent log object structure with `date`, `method`, `path`, `status`, `response` fields for UI display consistency.
+The legacy ping log belongs to the demo. Keep patient information, credentials and response bodies out of logs.
 
 ## Integration Points
 
 ### Appwrite Setup
-- Client initialization in [src/lib/appwrite.js](../src/lib/appwrite.js) uses hardcoded credentials (project ID: `regimen-iq`)
-- Currently configured services: Client (ping), Account, Databases (not yet utilized)
-- All API calls should import from `@/lib/appwrite` for consistency
+- [Client configuration](../src/lib/appwrite.js) reads public endpoint and project settings with fallback values.
+- Check [authentication](../src/lib/auth.js) and [data operations](../src/lib/data.js) before changing account or database behavior.
+- Keep existing access boundaries. Use synthetic test data.
 
 ### Asset Management
 - Static SVGs in [src/static/](../src/static/) - imported directly as components via Next.js Image
